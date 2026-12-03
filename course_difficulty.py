@@ -144,6 +144,30 @@ def starting_courses() -> list[Course]:
     ]
 
 
+def style_site() -> None:
+    """Add the site-wide colors and form layout (CSS) used by every page."""
+    add_website_css("body", "background-color: #eef3fb; color: #1f2d3d; "
+                            "font-family: Helvetica, Arial, sans-serif;")
+    add_website_css("h1", "color: #1d4ed8; border-bottom: 3px solid #f59e0b; "
+                          "padding-bottom: 8px;")
+    add_website_css("button", "background-color: #1d4ed8; color: white; "
+                              "border: none; border-radius: 6px; "
+                              "padding: 8px 16px; margin: 4px 6px 4px 0; "
+                              "cursor: pointer;")
+    add_website_css("button:hover", "background-color: #f59e0b; color: #1f2d3d;")
+    add_website_css("input[type=text]", "width: 100%; box-sizing: border-box; "
+                                        "padding: 6px; border: 1px solid #93a8c9; "
+                                        "border-radius: 4px; background: white;")
+    add_website_css("table", "border-collapse: separate; border-spacing: 0 10px;")
+    add_website_css("td", "vertical-align: middle; padding-right: 16px;")
+
+
+def form_row(label: str, box: TextBox) -> list:
+    """One row of a form: the label in the left column, the textbox in the
+    right column, so every textbox lines up."""
+    return [label, box]
+
+
 # --------------------------------------------------------------------------
 # Routes
 # --------------------------------------------------------------------------
@@ -159,10 +183,10 @@ def index(state: State) -> Page:
         content.append(state.message)
     content.extend([
         LineBreak(),
-        "Your name:",
-        TextBox("user_name", state.user_name),
-        "Your university:",
-        TextBox("univ_name", state.univ_name),
+        Table([
+            form_row("Your name:", TextBox("user_name", state.user_name)),
+            form_row("Your university:", TextBox("univ_name", state.univ_name)),
+        ]),
         LineBreak(),
         Button("Search for a Course", search_course),
         Button("Input Rating", add_rating),
@@ -250,7 +274,6 @@ def course_results(state: State, professor: str) -> Page:
         LineBreak(),
         difficulty_verdict(overall_avg),
         LineBreak(),
-        Button("Search Another Course", search_course),
         Button("Home", index),
     ])
 
@@ -265,20 +288,20 @@ def add_rating(state: State) -> Page:
     if state.message != "":
         content.append(state.message)
     content.extend([
-        "Course name:",
-        TextBox("course", ""),
-        "Professor:",
-        TextBox("professor", ""),
-        "Professor difficulty (1-10):",
-        TextBox("professor_difficulty", ""),
-        "Concept difficulty (1-10):",
-        TextBox("concept_diff", ""),
-        "Workload (1-10):",
-        TextBox("workload", ""),
-        "Overall difficulty (1-10):",
-        TextBox("difficulty_rating", ""),
-        "Average hours of work per week:",
-        TextBox("hours_per_week", ""),
+        LineBreak(),
+        Table([
+            form_row("Course name:", TextBox("course", "")),
+            form_row("Professor:", TextBox("professor", "")),
+            form_row("Professor difficulty (1-10):",
+                     TextBox("professor_difficulty", "")),
+            form_row("Concept difficulty (1-10):",
+                     TextBox("concept_diff", "")),
+            form_row("Workload (1-10):", TextBox("workload", "")),
+            form_row("Overall difficulty (1-10):",
+                     TextBox("difficulty_rating", "")),
+            form_row("Average hours of work per week:",
+                     TextBox("hours_per_week", "")),
+        ]),
         LineBreak(),
         Button("Submit Rating", submit_rating),
         Button("Home", index),
@@ -330,6 +353,7 @@ def about(state: State) -> Page:
 # the file you run, so importing this file for tests will not start a server.
 # --------------------------------------------------------------------------
 if __name__ == "__main__":
+    style_site()
     set_site_information(
         author="John Alden",
         description="Estimate how hard a course will be using ratings from "
@@ -339,4 +363,3 @@ if __name__ == "__main__":
         links=["https://github.com/YOUR-USERNAME/YOUR-REPO"],
     )
     start_server(State("", "", starting_courses(), "", ""))
-
