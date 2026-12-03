@@ -412,8 +412,8 @@ if __name__ == "__main__":
         description="Estimate how hard a course will be using ratings from "
                     "earlier students.",
         sources=["Ratings entered by students using this site"],
-        planning="CS1_Final_Project_Design.docx",
-        links=["https://github.com/YOUR-USERNAME/YOUR-REPO"],
+        planning=["Project0.docx","Project1.docx"],
+        links=["https://github.com/jalden-ai/CISC106-FInal"],
     )
     # Port 8000 was already in use on this computer, so use a different one.
     # If this version of Drafter does not accept a port, fall back to default.
