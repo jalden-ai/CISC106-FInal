@@ -146,20 +146,73 @@ def starting_courses() -> list[Course]:
 
 def style_site() -> None:
     """Add the site-wide colors and form layout (CSS) used by every page."""
-    add_website_css("body", "background-color: #eef3fb; color: #1f2d3d; "
-                            "font-family: Helvetica, Arial, sans-serif;")
-    add_website_css("h1", "color: #1d4ed8; border-bottom: 3px solid #f59e0b; "
-                          "padding-bottom: 8px;")
-    add_website_css("button", "background-color: #1d4ed8; color: white; "
-                              "border: none; border-radius: 6px; "
-                              "padding: 8px 16px; margin: 4px 6px 4px 0; "
-                              "cursor: pointer;")
-    add_website_css("button:hover", "background-color: #f59e0b; color: #1f2d3d;")
+    # Night-sky gradient behind everything.
+    add_website_css("html", "background: radial-gradient(circle at 20% 10%, "
+                            "#312e81 0%, #0f172a 45%, #020617 100%) fixed; "
+                            "min-height: 100%;")
+    # The page itself becomes a frosted-glass card with a glowing edge.
+    add_website_css("body", "background: rgba(15, 23, 42, 0.95); "
+                            "color: #f8fafc; "
+                            "font-family: 'Segoe UI', Helvetica, Arial, "
+                            "sans-serif; font-size: 17px; line-height: 1.7; "
+                            "max-width: 720px; margin: 40px auto; "
+                            "padding: 36px 44px; border-radius: 20px; "
+                            "border: 1px solid rgba(34, 211, 238, 0.35); "
+                            "box-shadow: 0 0 40px rgba(34, 211, 238, 0.20), "
+                            "0 0 90px rgba(139, 92, 246, 0.25);")
+    # Gradient headline text.
+    add_website_css("h1", "font-size: 2.1em; margin-top: 0; "
+                          "padding-bottom: 12px; letter-spacing: 1px; "
+                          "background: linear-gradient(90deg, #22d3ee, "
+                          "#a78bfa, #f472b6); "
+                          "-webkit-background-clip: text; "
+                          "background-clip: text; "
+                          "-webkit-text-fill-color: transparent; "
+                          "color: transparent; "
+                          "border-bottom: 2px solid rgba(167, 139, 250, 0.5);")
+    # Glowing gradient buttons that lift on hover.
+    add_website_css("button", "background: linear-gradient(90deg, #06b6d4, "
+                              "#8b5cf6); color: white; border: none; "
+                              "border-radius: 999px; padding: 11px 26px; "
+                              "margin: 8px 10px 8px 0; font-size: 16px; "
+                              "font-weight: 700; letter-spacing: 0.5px; "
+                              "cursor: pointer; "
+                              "box-shadow: 0 0 14px rgba(34, 211, 238, 0.50); "
+                              "transition: all 0.2s ease;")
+    add_website_css("button:hover", "background: linear-gradient(90deg, "
+                                    "#f472b6, #8b5cf6); "
+                                    "transform: translateY(-3px) scale(1.04); "
+                                    "box-shadow: 0 0 24px rgba(244, 114, 182, "
+                                    "0.70);")
+    # Dark inputs with a neon focus ring.
     add_website_css("input[type=text]", "width: 100%; box-sizing: border-box; "
-                                        "padding: 6px; border: 1px solid #93a8c9; "
-                                        "border-radius: 4px; background: white;")
-    add_website_css("table", "border-collapse: separate; border-spacing: 0 10px;")
-    add_website_css("td", "vertical-align: middle; padding-right: 16px;")
+                                        "padding: 10px 14px; font-size: 16px; "
+                                        "color: #f1f5f9; "
+                                        "background: rgba(30, 41, 59, 0.85); "
+                                        "border: 2px solid #334155; "
+                                        "border-radius: 10px; outline: none; "
+                                        "transition: all 0.2s ease;")
+    add_website_css("input[type=text]:focus", "border-color: #22d3ee; "
+                                              "box-shadow: 0 0 12px "
+                                              "rgba(34, 211, 238, 0.60);")
+    # Aligned two-column forms with glowing cyan labels.
+    add_website_css("table", "width: 100%; border-collapse: separate; "
+                             "border-spacing: 0 12px;")
+    add_website_css("td", "vertical-align: middle; padding-right: 18px; "
+                          "font-weight: 600; color: #a5f3fc !important;")
+    # No white patches: table cells use the dark card color, so the cyan
+    # labels always sit on a dark background.
+    add_website_css("table, tr, td, th, tbody",
+                    "background: transparent !important; "
+                    "background-color: transparent !important;")
+    # Force bright, readable text everywhere (Drafter's defaults can
+    # otherwise show dark text on the dark card).
+    add_website_css("div, p, span, label, li, th",
+                    "color: #f8fafc !important;")
+    add_website_css("input[type=text]::placeholder",
+                    "color: #94a3b8 !important;")
+    add_website_css("button", "color: #ffffff !important; "
+                              "text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);")
 
 
 def form_row(label: str, box: TextBox) -> list:
@@ -362,4 +415,10 @@ if __name__ == "__main__":
         planning="CS1_Final_Project_Design.docx",
         links=["https://github.com/YOUR-USERNAME/YOUR-REPO"],
     )
-    start_server(State("", "", starting_courses(), "", ""))
+    # Port 8000 was already in use on this computer, so use a different one.
+    # If this version of Drafter does not accept a port, fall back to default.
+    try:
+        start_server(State("", "", starting_courses(), "", ""), port=8766)
+    except TypeError:
+        start_server(State("", "", starting_courses(), "", ""))
+
