@@ -412,7 +412,7 @@ if __name__ == "__main__":
         description="Estimate how hard a course will be using ratings from "
                     "earlier students.",
         sources=["Ratings entered by students using this site"],
-        planning=["Project0.docx","Project1.docx"],
+        planning=["Project0.docx","Project1.docx","LLMConvo1.pdf", "LLMConvo2.pdf"],
         links=["https://github.com/jalden-ai/CISC106-FInal"],
     )
     # Port 8000 was already in use on this computer, so use a different one.
